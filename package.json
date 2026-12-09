@@ -4,8 +4,25 @@
   "description": "API de notas para el trabajo de CESA7000",
   "main": "src/server.js",
   "scripts": {
-    "start": "node src/server.js"
+    "start": "node src/server.js",
+    "test": "jest"
   },
   "license": "ISC",
-  "type": "commonjs"
+  "type": "commonjs",
+  "directories": {
+    "test": "tests"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MARIO-MISIA26-27/Proyecto_Marioehk.git"
+  },
+  "keywords": [],
+  "author": "",
+  "bugs": {
+    "url": "https://github.com/MARIO-MISIA26-27/Proyecto_Marioehk/issues"
+  },
+  "homepage": "https://github.com/MARIO-MISIA26-27/Proyecto_Marioehk#readme",
+  "devDependencies": {
+    "jest": "^30.5.2"
+  }
 }
