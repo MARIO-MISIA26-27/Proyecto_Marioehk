@@ -1,23 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="jest tests" tests="32" failures="0" time="10.348">
-  <testsuite name="undefined" errors="0" failures="0" skipped="0" timestamp="2026-12-10T22:55:41" time="5.106" tests="3">
-    <testcase classname=" calcula la media de varias notas" name=" calcula la media de varias notas" time="0.003">
+<testsuites name="jest tests" tests="32" failures="0" time="0.457">
+  <testsuite name="API de notas" errors="0" failures="0" skipped="0" timestamp="2026-12-10T23:04:09" time="0.308" tests="13">
+    <testcase classname="API de notas GET / devuelve el mensaje de bienvenida" name="API de notas GET / devuelve el mensaje de bienvenida" time="0.015">
     </testcase>
-    <testcase classname=" un 4,9 no es un aprobado" name=" un 4,9 no es un aprobado" time="0">
+    <testcase classname="API de notas GET /media calcula la media y si aprueba" name="API de notas GET /media calcula la media y si aprueba" time="0.003">
     </testcase>
-    <testcase classname=" un 7,5 es un notable" name=" un 7,5 es un notable" time="0">
+    <testcase classname="API de notas GET /media con suspenso" name="API de notas GET /media con suspenso" time="0.002">
+    </testcase>
+    <testcase classname="API de notas GET /calificacion devuelve la calificación" name="API de notas GET /calificacion devuelve la calificación" time="0.002">
+    </testcase>
+    <testcase classname="API de notas GET /media responde 400 (lista vacía)" name="API de notas GET /media responde 400 (lista vacía)" time="0.002">
+    </testcase>
+    <testcase classname="API de notas GET /media?notas= responde 400 (parámetro vacío)" name="API de notas GET /media?notas= responde 400 (parámetro vacío)" time="0.002">
+    </testcase>
+    <testcase classname="API de notas GET /media?notas=5,abc responde 400 (texto en la lista)" name="API de notas GET /media?notas=5,abc responde 400 (texto en la lista)" time="0.001">
+    </testcase>
+    <testcase classname="API de notas GET /media?notas=5,12 responde 400 (nota fuera de rango)" name="API de notas GET /media?notas=5,12 responde 400 (nota fuera de rango)" time="0.001">
+    </testcase>
+    <testcase classname="API de notas GET /calificacion responde 400 (falta la nota)" name="API de notas GET /calificacion responde 400 (falta la nota)" time="0.002">
+    </testcase>
+    <testcase classname="API de notas GET /calificacion?nota=-3 responde 400 (nota negativa)" name="API de notas GET /calificacion?nota=-3 responde 400 (nota negativa)" time="0.002">
+    </testcase>
+    <testcase classname="API de notas GET /calificacion?nota=6,5 responde 400 (decimal con coma)" name="API de notas GET /calificacion?nota=6,5 responde 400 (decimal con coma)" time="0.001">
+    </testcase>
+    <testcase classname="API de notas una ruta inexistente responde 404" name="API de notas una ruta inexistente responde 404" time="0.002">
+    </testcase>
+    <testcase classname="API de notas un método distinto de GET responde 405" name="API de notas un método distinto de GET responde 405" time="0.001">
     </testcase>
   </testsuite>
-  <testsuite name="media()" errors="0" failures="0" skipped="0" timestamp="2026-12-10T22:55:41" time="5.117" tests="16">
-    <testcase classname="media() redondea a dos decimales" name="media() redondea a dos decimales" time="0.002">
+  <testsuite name="media()" errors="0" failures="0" skipped="0" timestamp="2026-12-10T23:04:09" time="0.029" tests="16">
+    <testcase classname="media() redondea a dos decimales" name="media() redondea a dos decimales" time="0.001">
     </testcase>
-    <testcase classname="media() rechaza una lista vacía" name="media() rechaza una lista vacía" time="0.005">
+    <testcase classname="media() rechaza una lista vacía" name="media() rechaza una lista vacía" time="0.002">
     </testcase>
-    <testcase classname="media() rechaza un valor que no es una lista" name="media() rechaza un valor que no es una lista" time="0">
+    <testcase classname="media() rechaza un valor que no es una lista" name="media() rechaza un valor que no es una lista" time="0.001">
     </testcase>
     <testcase classname="media() rechaza una nota fuera de rango" name="media() rechaza una nota fuera de rango" time="0">
     </testcase>
-    <testcase classname="aprobado() un 5 es aprobado (límite inferior)" name="aprobado() un 5 es aprobado (límite inferior)" time="0">
+    <testcase classname="aprobado() un 5 es aprobado (límite inferior)" name="aprobado() un 5 es aprobado (límite inferior)" time="0.001">
     </testcase>
     <testcase classname="aprobado() rechaza NaN" name="aprobado() rechaza NaN" time="0">
     </testcase>
@@ -31,43 +51,23 @@
     </testcase>
     <testcase classname="calificacion() la nota 7 es &quot;Notable&quot;" name="calificacion() la nota 7 es &quot;Notable&quot;" time="0">
     </testcase>
-    <testcase classname="calificacion() la nota 8.99 es &quot;Notable&quot;" name="calificacion() la nota 8.99 es &quot;Notable&quot;" time="0">
+    <testcase classname="calificacion() la nota 8.99 es &quot;Notable&quot;" name="calificacion() la nota 8.99 es &quot;Notable&quot;" time="0.001">
     </testcase>
     <testcase classname="calificacion() la nota 9 es &quot;Sobresaliente&quot;" name="calificacion() la nota 9 es &quot;Sobresaliente&quot;" time="0">
     </testcase>
     <testcase classname="calificacion() la nota 10 es &quot;Sobresaliente&quot;" name="calificacion() la nota 10 es &quot;Sobresaliente&quot;" time="0">
     </testcase>
-    <testcase classname="calificacion() rechaza una nota negativa" name="calificacion() rechaza una nota negativa" time="0.002">
+    <testcase classname="calificacion() rechaza una nota negativa" name="calificacion() rechaza una nota negativa" time="0">
     </testcase>
-    <testcase classname="calificacion() rechaza un texto" name="calificacion() rechaza un texto" time="0.001">
+    <testcase classname="calificacion() rechaza un texto" name="calificacion() rechaza un texto" time="0.005">
     </testcase>
   </testsuite>
-  <testsuite name="API de notas" errors="0" failures="0" skipped="0" timestamp="2026-12-10T22:55:41" time="6.995" tests="13">
-    <testcase classname="API de notas GET / devuelve el mensaje de bienvenida" name="API de notas GET / devuelve el mensaje de bienvenida" time="0.022">
+  <testsuite name="undefined" errors="0" failures="0" skipped="0" timestamp="2026-12-10T23:04:09" time="0.014" tests="3">
+    <testcase classname=" calcula la media de varias notas" name=" calcula la media de varias notas" time="0.001">
     </testcase>
-    <testcase classname="API de notas GET /media calcula la media y si aprueba" name="API de notas GET /media calcula la media y si aprueba" time="0.003">
+    <testcase classname=" un 4,9 no es un aprobado" name=" un 4,9 no es un aprobado" time="0">
     </testcase>
-    <testcase classname="API de notas GET /media con suspenso" name="API de notas GET /media con suspenso" time="0.003">
-    </testcase>
-    <testcase classname="API de notas GET /calificacion devuelve la calificación" name="API de notas GET /calificacion devuelve la calificación" time="0.002">
-    </testcase>
-    <testcase classname="API de notas GET /media responde 400 (lista vacía)" name="API de notas GET /media responde 400 (lista vacía)" time="0.002">
-    </testcase>
-    <testcase classname="API de notas GET /media?notas= responde 400 (parámetro vacío)" name="API de notas GET /media?notas= responde 400 (parámetro vacío)" time="0.001">
-    </testcase>
-    <testcase classname="API de notas GET /media?notas=5,abc responde 400 (texto en la lista)" name="API de notas GET /media?notas=5,abc responde 400 (texto en la lista)" time="0.001">
-    </testcase>
-    <testcase classname="API de notas GET /media?notas=5,12 responde 400 (nota fuera de rango)" name="API de notas GET /media?notas=5,12 responde 400 (nota fuera de rango)" time="0.002">
-    </testcase>
-    <testcase classname="API de notas GET /calificacion responde 400 (falta la nota)" name="API de notas GET /calificacion responde 400 (falta la nota)" time="0.002">
-    </testcase>
-    <testcase classname="API de notas GET /calificacion?nota=-3 responde 400 (nota negativa)" name="API de notas GET /calificacion?nota=-3 responde 400 (nota negativa)" time="0.002">
-    </testcase>
-    <testcase classname="API de notas GET /calificacion?nota=6,5 responde 400 (decimal con coma)" name="API de notas GET /calificacion?nota=6,5 responde 400 (decimal con coma)" time="0.001">
-    </testcase>
-    <testcase classname="API de notas una ruta inexistente responde 404" name="API de notas una ruta inexistente responde 404" time="0.001">
-    </testcase>
-    <testcase classname="API de notas un método distinto de GET responde 405" name="API de notas un método distinto de GET responde 405" time="0.002">
+    <testcase classname=" un 7,5 es un notable" name=" un 7,5 es un notable" time="0">
     </testcase>
   </testsuite>
 </testsuites>

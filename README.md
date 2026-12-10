@@ -39,3 +39,7 @@ La escala de calificaciones es la habitual: Suspenso (menos de 5), Aprobado (de 
 ## Tests
 
 En `tests/notas.test.js` hay tres tests de ejemplo escritos para Jest. El proyecto no incluye Jest ni su configuración: forma parte del trabajo.
+
+## Publicación en Docker Hub
+
+Para publicar la imagen en los pushes a `main`, configura la variable de Actions `DOCKERHUB_USERNAME` y el secreto `DOCKERHUB_TOKEN` con credenciales que tengan permiso de escritura en `marioehk/proyecto-marioehk`. Si falta alguno, el workflow construye y analiza la imagen, pero omite la publicación y muestra un aviso. Si las credenciales están presentes pero son incorrectas, el login falla.
