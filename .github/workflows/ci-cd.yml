@@ -1,0 +1,95 @@
+# =====================================================================
+# Workflow de GitHub Actions equivalente al Jenkinsfile (CESA7000)
+# Acciones fijadas a versión; para máxima seguridad fíjalas por SHA.
+# =====================================================================
+name: CI-CD Proyecto_Marioehk
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  IMAGE_NAME: marioehk/proyecto-marioehk
+
+jobs:
+  test:
+    name: Tests automatizados
+    runs-on: ubuntu-latest
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+    steps:
+      - name: 1. Clonado del repositorio
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0            
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: 2. Instalación de dependencias
+        run: npm ci
+
+      - name: 3. Tests automatizados
+        run: npm test
+
+      - name: Publicar informes de tests y cobertura
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: informes-tests
+          path: |
+            reports/junit.xml
+            coverage/lcov.info
+
+      - name: 4. Análisis de calidad (SonarQube Cloud)
+        if: env.SONAR_TOKEN != ''   
+        uses: SonarSource/sonarqube-scan-action@v8
+        with:
+          args: >
+            -Dsonar.organization=${{ vars.SONAR_ORG }}
+            -Dsonar.projectKey=${{ vars.SONAR_PROJECT_KEY }}
+
+  docker:
+    name: Imagen Docker + Trivy + DockerHub
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: docker/setup-buildx-action@v4
+
+      - name: 5. Construcción de la imagen Docker
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          load: true
+          tags: ${{ env.IMAGE_NAME }}:gha-${{ github.run_number }}
+
+      - name: 6. Análisis de vulnerabilidades (Trivy)
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1
+        with:
+          image-ref: ${{ env.IMAGE_NAME }}:gha-${{ github.run_number }}
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
+          format: table
+
+      - name: Login en DockerHub
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: 7. Publicación en DockerHub
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: docker push ${{ env.IMAGE_NAME }}:gha-${{ github.run_number }}
