@@ -82,7 +82,7 @@ pipeline {
             --severity HIGH,CRITICAL --exit-code 0 ^
             %IMAGE_NAME%:%IMAGE_TAG% > trivy-report.txt
         '''
-        // Puerta de seguridad: falla si hay CRITICAL conparche disponibl e
+        
         bat '''
           docker run --rm ^
             -v /var/run/docker.sock:/var/run/docker.sock ^
