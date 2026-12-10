@@ -47,6 +47,26 @@ pipeline {
           archiveArtifacts artifacts: 'coverage/lcov.info', allowEmptyArchive: true
         }
       }
+    stage('Calidad') {
+      steps {
+        withSonarQubeEnv('sonarqube') {
+        sh "${tool 'sonar-scanner'}/bin/sonar-scanner"
+        }
+      }
+    }
+ 
+    stage('Quality Gate') {
+      steps {
+        timeout(time: 5, unit: 'MINUTES') {
+        waitForQualityGate abortPipeline: true
+        }
+      }
+    }
+
+    stage('Build imagen') {
+    steps {
+      sh "docker build -t ${IMAGEN}:${VERSION} ."
+      sh "docker tag ${IMAGEN}:${VERSION} ${IMAGEN}:latest"
     }
 
     stage('4. Análisis de calidad (SonarQube)') {
