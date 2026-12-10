@@ -5,10 +5,13 @@
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
-    "test": "jest"
+    "test": "jest --ci --coverage"
   },
   "license": "ISC",
   "type": "commonjs",
+  "engines": {
+    "node": ">=24"
+  },
   "directories": {
     "test": "tests"
   },
@@ -23,6 +26,18 @@
   },
   "homepage": "https://github.com/MARIO-MISIA26-27/Proyecto_Marioehk#readme",
   "devDependencies": {
-    "jest": "^30.5.2"
+    "jest": "^30.5.2",
+    "jest-junit": "^16.0.0",
+    "supertest": "^7.1.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "collectCoverageFrom": ["src/**/*.js"],
+    "coverageDirectory": "coverage",
+    "coverageReporters": ["text", "lcov"],
+    "coverageThreshold": {
+      "global": { "branches": 80, "functions": 80, "lines": 80, "statements": 80 }
+    },
+    "reporters": ["default", ["jest-junit", { "outputDirectory": "reports", "outputName": "junit.xml" }]]
   }
 }
