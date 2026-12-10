@@ -13,8 +13,8 @@ pipeline {
   }
 
   environment {
-    DOCKERHUB_USER = 'marioehk'          
-    IMAGE_NAME     = "${DOCKERHUB_USER}/proyecto-marioehk"
+    IMAGE_NAME     = "marioehk/proyecto-marioehk"
+    VERSION        = "1.0.${BUILD_NUMBER}"
     IMAGE_TAG      = "jenkins-${BUILD_NUMBER}"
     SONAR_HOST     = 'http://host.docker.internal:9000'
     TRIVY_VERSION  = '0.77.0'                        
@@ -98,10 +98,10 @@ pipeline {
 
     stage('7. Publicación en DockerHub') {
       steps {
-        withCredentials([usernamePassword(credentialsId: 'dockerhub-creds',
-                                          usernameVariable: 'DH_USER',
-                                          passwordVariable: 'DH_TOKEN')]) {
-          sh 'echo %DH_TOKEN%| docker login -u %DH_USER% --password-stdin'
+        withCredentials([usernamePassword(credentialsId: 'dockerhub-cred',
+                                          usernameVariable: 'DOCKERHUB_USUARIO',
+                                          passwordVariable: 'DOCKERHUB_TOKEN')]) {
+          sh 'echo "$TOKEN" | docker login -u "USUARIO" --password-stdin'
           sh 'docker push %IMAGE_NAME%:%IMAGE_TAG%'
           sh 'docker push %IMAGE_NAME%:latest'
         }
