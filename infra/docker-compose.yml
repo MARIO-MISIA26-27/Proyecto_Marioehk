@@ -14,6 +14,19 @@ services:
       - sonarqube_logs:/opt/sonarqube/logs
     restart: unless-stopped
 
+  jenkins:
+    build: .
+    container_name: infra
+    # root solo en clase: acceso al Docker del equipo
+    user: root
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+
 volumes:
   jenkins_home:
   sonarqube_data:
