@@ -48,8 +48,8 @@ environment {
       steps {
         withCredentials([usernamePassword(
             credentialsId: 'dockerhub-cred',
-           usernameVariable: 'USUARIO',
-            passwordVariable: 'TOKEN')]) {
+           usernameVariable: 'dockerhub-cred',
+            passwordVariable: 'Dockerhub-token')]) {
           sh 'echo "$TOKEN" | docker login -u "$USUARIO" --password-stdin'
           sh "docker push ${IMAGEN}:${VERSION}"
           sh "docker push ${IMAGEN}:latest"
