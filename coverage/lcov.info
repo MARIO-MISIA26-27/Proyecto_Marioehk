@@ -1,5 +1,5 @@
 TN:
-SF:src/notas.js
+SF:src\notas.js
 FN:3,validarNota
 FN:9,media
 FN:14,(anonymous_2)
@@ -52,7 +52,7 @@ BRF:18
 BRH:18
 end_of_record
 TN:
-SF:src/server.js
+SF:src\server.js
 FN:6,responder
 FN:13,leerNumero
 FN:18,(anonymous_2)
