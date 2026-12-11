@@ -46,4 +46,4 @@ Para publicar imágenes en los push a `main`, configura la variable de GitHub Ac
 
 ## Análisis de SonarQube en Jenkins
 
-El Jenkinsfile espera el contenedor `infra` y el volumen `jenkins_home` definidos en `infra/docker-compose.yml`. El workspace debe estar bajo `/var/jenkins_home` y Docker debe admitir `volume-subpath`: el escáner monta únicamente ese subdirectorio del volumen. En Jenkins configura una credencial de tipo Secret text con el ID `sonar-token`.
+El Jenkinsfile usa `JENKINS_CONTAINER` para localizar el volumen de Jenkins; su valor debe coincidir con el nombre del contenedor en ejecución. Actualmente es `jenkins`; si se utiliza el servicio `jenkins` de `infra/docker-compose.yml`, cuyo contenedor se llama `infra`, hay que cambiar ese valor. El workspace debe estar bajo `/var/jenkins_home` y Docker debe admitir `volume-subpath`: el escáner monta únicamente ese subdirectorio del volumen. En Jenkins configura una credencial de tipo Secret text con el ID `sonar-token`.
