@@ -1,6 +1,10 @@
 pipeline {
   agent any
 
+  tools {
+        nodejs 'node24' 
+    }  
+  
   options {
     skipDefaultCheckout(true)         
     timestamps()
@@ -31,8 +35,10 @@ pipeline {
 
     stage('2. Instalación de dependencias') {
       steps {
-        sh 'node -v && npm -v'
-        sh 'npm ci'
+        sh 'which node || true'
+        sh 'node --version'
+        sh 'npm --version'
+        sh 'npm ci --prefer-offline --no-audit'
       }
     }
 
