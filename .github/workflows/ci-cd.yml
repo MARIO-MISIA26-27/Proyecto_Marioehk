@@ -83,13 +83,26 @@ jobs:
           exit-code: '1'
           format: table
 
-      - name: Login en DockerHub
+      - name: Comprobar credenciales de DockerHub
+        id: dockerhub
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          if [ -n "$DOCKERHUB_USERNAME" ] && [ -n "$DOCKERHUB_TOKEN" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::DockerHub no configurado: se omite la publicación de la imagen."
+          fi
+
+      - name: Login en DockerHub
+        if: steps.dockerhub.outputs.configured == 'true'
         uses: docker/login-action@v4
         with:
           username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: 7. Publicación en DockerHub
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: steps.dockerhub.outputs.configured == 'true'
         run: docker push ${{ env.IMAGE_NAME }}:gha-${{ github.run_number }}
