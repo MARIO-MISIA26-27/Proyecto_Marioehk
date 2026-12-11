@@ -3,8 +3,8 @@ pipeline {
 
   tools {
         nodejs 'node24' 
-    }  
-  
+    }
+
   options {
     skipDefaultCheckout(true)         
     timestamps()
@@ -58,11 +58,11 @@ pipeline {
       steps {
         withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
           sh '''
-            docker run --rm ^
-              -e SONAR_HOST_URL=${SONAR_HOST} ^
-              -e SONAR_TOKEN=${SONAR_TOKEN} ^
-              -v "%WORKSPACE%:/usr/src" ^
-              sonarsource/sonar-scanner-cli ^
+            docker run --rm \
+              -e "SONAR_HOST_URL=$SONAR_HOST" \
+              -e SONAR_TOKEN \
+              -v "$WORKSPACE:/usr/src" \
+              sonarsource/sonar-scanner-cli \
               -Dsonar.qualitygate.wait=true
           '''
         }
