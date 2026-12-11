@@ -21,6 +21,7 @@ pipeline {
     VERSION        = "1.0.${BUILD_NUMBER}"
     IMAGE_TAG      = "jenkins-${BUILD_NUMBER}"
     SONAR_HOST     = 'http://host.docker.internal:9000'
+    JENKINS_CONTAINER = 'jenkins'
     TRIVY_VERSION  = '0.77.0'                        
   }
 
@@ -66,9 +67,9 @@ pipeline {
               echo "No se puede leer sonar-project.properties en $WORKSPACE" >&2
               exit 1
             }
-            JENKINS_VOLUME=$(docker inspect --format '{{range .Mounts}}{{if and (eq .Destination "/var/jenkins_home") (eq .Type "volume")}}{{.Name}}{{end}}{{end}}' infra)
+            JENKINS_VOLUME=$(docker inspect --format '{{range .Mounts}}{{if and (eq .Destination "/var/jenkins_home") (eq .Type "volume")}}{{.Name}}{{end}}{{end}}' "$JENKINS_CONTAINER")
             test -n "$JENKINS_VOLUME" || {
-              echo "No se encontró el volumen de /var/jenkins_home en el contenedor infra" >&2
+              echo "No se encontró el volumen de /var/jenkins_home en el contenedor $JENKINS_CONTAINER" >&2
               exit 1
             }
             docker run --rm \
