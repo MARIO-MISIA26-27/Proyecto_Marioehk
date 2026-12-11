@@ -43,3 +43,7 @@ En `tests/notas.test.js` hay tres tests de ejemplo escritos para Jest. El proyec
 ## Publicación en Docker Hub
 
 Para publicar imágenes en los push a `main`, configura la variable de GitHub Actions `DOCKERHUB_USERNAME` y el secreto `DOCKERHUB_TOKEN` con credenciales que tengan permiso para publicar en `marioehk/proyecto-marioehk`. Si falta alguno, se construye y analiza la imagen, pero se omite la publicación y se muestra un aviso.
+
+## Análisis de SonarQube en Jenkins
+
+El Jenkinsfile espera el contenedor `infra` y el volumen `jenkins_home` definidos en `infra/docker-compose.yml`. El workspace debe estar bajo `/var/jenkins_home` y Docker debe admitir `volume-subpath`: el escáner monta únicamente ese subdirectorio del volumen. En Jenkins configura una credencial de tipo Secret text con el ID `sonar-token`.

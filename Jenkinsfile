@@ -58,11 +58,25 @@ pipeline {
       steps {
         withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
           sh '''
+            case "$WORKSPACE" in
+              /var/jenkins_home/*) WORKSPACE_SUBPATH="${WORKSPACE#/var/jenkins_home/}" ;;
+              *) echo "El workspace no está en el volumen de Jenkins: $WORKSPACE" >&2; exit 1 ;;
+            esac
+            test -r "$WORKSPACE/sonar-project.properties" || {
+              echo "No se puede leer sonar-project.properties en $WORKSPACE" >&2
+              exit 1
+            }
+            JENKINS_VOLUME=$(docker inspect --format '{{range .Mounts}}{{if and (eq .Destination "/var/jenkins_home") (eq .Type "volume")}}{{.Name}}{{end}}{{end}}' infra)
+            test -n "$JENKINS_VOLUME" || {
+              echo "No se encontró el volumen de /var/jenkins_home en el contenedor infra" >&2
+              exit 1
+            }
             docker run --rm \
               -e "SONAR_HOST_URL=$SONAR_HOST" \
               -e SONAR_TOKEN \
-              -v "$WORKSPACE:/usr/src" \
+              --mount "type=volume,source=$JENKINS_VOLUME,target=/usr/src,volume-subpath=$WORKSPACE_SUBPATH" \
               sonarsource/sonar-scanner-cli \
+              -Dsonar.working.directory=/tmp/sonar-scanner-work \
               -Dsonar.qualitygate.wait=true
           '''
         }
