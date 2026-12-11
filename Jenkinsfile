@@ -30,7 +30,7 @@ pipeline {
     stage('1. Clonado del repositorio') {
       steps {
         checkout scm
-        sh 'git log -1 --pretty=format:"%%h %%an %%s"'
+        sh 'git log -1 --pretty=format:"%h %an %s"'
       }
     }
 
@@ -86,8 +86,8 @@ pipeline {
 
     stage('5. Construcción de la imagen Docker') {
       steps {
-        sh 'docker build -t %IMAGE_NAME%:%IMAGE_TAG% -t %IMAGE_NAME%:latest .'
-        sh 'docker images %IMAGE_NAME%'
+        sh 'docker build -f dockerfile -t "$IMAGE_NAME:$IMAGE_TAG" -t "$IMAGE_NAME:latest" .'
+        sh 'docker images "$IMAGE_NAME"'
       }
     }
 
@@ -95,21 +95,21 @@ pipeline {
       steps {
         // Informe completo (no bloquea): HIGH y CRITICAL
         sh '''
-          docker run --rm ^
-            -v /var/run/docker.sock:/var/run/docker.sock ^
-            -v trivy-cache:/root/.cache/ ^
-            aquasec/trivy:%TRIVY_VERSION% image --no-progress ^
-            --severity HIGH,CRITICAL --exit-code 0 ^
-            %IMAGE_NAME%:%IMAGE_TAG% > trivy-report.txt
+          docker run --rm \
+            -v /var/run/docker.sock:/var/run/docker.sock \
+            -v trivy-cache:/root/.cache/ \
+            "aquasec/trivy:$TRIVY_VERSION" image --no-progress \
+            --severity HIGH,CRITICAL --exit-code 0 \
+            "$IMAGE_NAME:$IMAGE_TAG" > trivy-report.txt
         '''
         // Puerta de seguridad: falla si hay CRITICAL con parche disponible
         sh '''
-          docker run --rm ^
-            -v /var/run/docker.sock:/var/run/docker.sock ^
-            -v trivy-cache:/root/.cache/ ^
-            aquasec/trivy:%TRIVY_VERSION% image --no-progress ^
-            --severity CRITICAL --ignore-unfixed --exit-code 1 ^
-            %IMAGE_NAME%:%IMAGE_TAG%
+          docker run --rm \
+            -v /var/run/docker.sock:/var/run/docker.sock \
+            -v trivy-cache:/root/.cache/ \
+            "aquasec/trivy:$TRIVY_VERSION" image --no-progress \
+            --severity CRITICAL --ignore-unfixed --exit-code 1 \
+            "$IMAGE_NAME:$IMAGE_TAG"
         '''
       }
       post {
@@ -122,9 +122,12 @@ pipeline {
         withCredentials([usernamePassword(credentialsId: 'dockerhub-cred',
                                           usernameVariable: 'DOCKERHUB_USUARIO',
                                           passwordVariable: 'DOCKERHUB_TOKEN')]) {
-          sh 'echo "$TOKEN" | docker login -u "USUARIO" --password-stdin'
-          sh 'docker push %IMAGE_NAME%:%IMAGE_TAG%'
-          sh 'docker push %IMAGE_NAME%:latest'
+          sh '''
+            set +x
+            printf '%s' "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USUARIO" --password-stdin
+          '''
+          sh 'docker push "$IMAGE_NAME:$IMAGE_TAG"'
+          sh 'docker push "$IMAGE_NAME:latest"'
         }
       }
     }
